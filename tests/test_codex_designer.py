@@ -102,6 +102,56 @@ class CommandAndContextTests(unittest.TestCase):
             files = list((root / ".codex-designer").glob("*-html.md"))
             self.assertEqual(len(files), 1)
 
+    def test_prepare_diverge_with_auto_seed_and_critique_blind_review(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            shot = root / "live.png"
+            shot.write_bytes(make_minimal_png(1280, 800))
+
+            rc_div = cd.main(
+                [
+                    "prepare",
+                    "diverge",
+                    "探索 4 个完全不同风格的效率首页",
+                    "--seed",
+                    "auto",
+                    "--project",
+                    str(root),
+                    "-o",
+                    "hero-diverge.md",
+                ]
+            )
+            self.assertEqual(rc_div, 0)
+            div_text = (root / ".codex-designer" / "hero-diverge.md").read_text(encoding="utf-8")
+            self.assertIn("Hidden Inspiration Seed", div_text)
+            self.assertIn("4 dramatically different", div_text)
+            self.assertIn("Negative Checklist", div_text)
+            self.assertIn("Positive Checklist", div_text)
+            self.assertIn("Neutral Techniques", div_text)
+
+            with self.assertRaises(SystemExit):
+                cd.main(["prepare", "critique", "盲审当前截图", "--project", str(root)])
+
+            rc_crit = cd.main(
+                [
+                    "prepare",
+                    "critique",
+                    "按顶级工作室标准盲审首页截图",
+                    "-i",
+                    str(shot),
+                    "--project",
+                    str(root),
+                    "-o",
+                    "hero-critique.md",
+                ]
+            )
+            self.assertEqual(rc_crit, 0)
+            crit_text = (root / ".codex-designer" / "hero-critique.md").read_text(encoding="utf-8")
+            self.assertIn("1280x800", crit_text)
+            self.assertIn("9/10", crit_text)
+            self.assertIn("Prose everywhere", crit_text)
+            self.assertIn("Dark mode is NOT inherently flawed", crit_text)
+
 
 class ValidationTests(unittest.TestCase):
     def test_validate_html_accepts_complete_and_rejects_bad_inputs(self) -> None:

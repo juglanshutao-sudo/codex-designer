@@ -16,6 +16,7 @@ import glob
 import os
 import pathlib
 import re
+import secrets
 import shutil
 import sqlite3
 import struct
@@ -264,12 +265,23 @@ def build_image_manifest(images: Iterable[dict[str, object]]) -> str:
     return "\n".join(lines)
 
 
+def resolve_seed(seed_arg: str | None) -> str | None:
+    """Resolve optional creative inspiration seed ('auto' generates a fresh token)."""
+    if not seed_arg:
+        return None
+    cleaned = seed_arg.strip()
+    if cleaned.lower() == "auto":
+        return secrets.token_hex(8)
+    return cleaned
+
+
 def build_prompt_packet(
     command: str,
     task: str,
     files: list[tuple[pathlib.Path, str]],
     images: list[dict[str, object]],
     max_chars: int = DEFAULT_MAX_CHARS,
+    seed: str | None = None,
 ) -> str:
     """Build a standalone, stateless design prompt packet for one command."""
     parts = [
@@ -278,6 +290,12 @@ def build_prompt_packet(
         COMMON_RULES.strip(),
         COMMAND_PROMPTS[command].strip(),
     ]
+    if seed:
+        parts.append(
+            "Hidden Inspiration Seed (do NOT render or mention this string in any visible UI, copy, or output):\n"
+            f"`{seed}`\n"
+            "Use the rhythm, hidden letter/digit patterns, and unexpected combinations in this seed purely to spark non-obvious layout geometry, color contrast, and typography pairing."
+        )
     if files:
         parts.extend(
             [
@@ -806,8 +824,9 @@ def handle_prepare(args: argparse.Namespace) -> int:
     project_dir = pathlib.Path(args.project).resolve()
     out_dir = project_dir / DEFAULT_OUTPUT_DIR
 
+    seed = resolve_seed(getattr(args, "seed", None))
     for cmd in commands:
-        packet = build_prompt_packet(cmd, args.task, files, images, max_chars=args.max_chars)
+        packet = build_prompt_packet(cmd, args.task, files, images, max_chars=args.max_chars, seed=seed)
         out_path = resolve_output_path(args.out, cmd, out_dir, multiple, force_ext="md")
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(packet, encoding="utf-8")
@@ -959,11 +978,12 @@ def build_parser() -> DesignerArgumentParser:
     p_base.set_defaults(func=handle_baseline)
 
     p_prep = sub.add_parser("prepare", help="Bundle files, screenshots, and design prompt for Antigravity.")
-    p_prep.add_argument("command", help="Design mode: ui, ux, ui,ux, direction, html, or svg.")
+    p_prep.add_argument("command", help="Design mode: diverge, direction, ui, ux, ui,ux, critique, html, or svg.")
     p_prep.add_argument("task", nargs="?", default="Please complete this design task.", help="Design goal.")
     p_prep.add_argument("-f", "--file", action="append", default=[], help="Context file path.")
     p_prep.add_argument("-i", "--image", action="append", default=[], help="Screenshot or visual reference path.")
     p_prep.add_argument("-o", "--out", help="Output prompt filename or path.")
+    p_prep.add_argument("--seed", help="Optional hidden inspiration seed (pass 'auto' to generate a fresh random token).")
     p_prep.add_argument("--project", default=".", help="Workspace root for default .codex-designer/ output.")
     p_prep.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS)
     p_prep.add_argument("--max-image-bytes", type=int, default=DEFAULT_MAX_IMAGE_BYTES)
@@ -976,7 +996,7 @@ def build_parser() -> DesignerArgumentParser:
     p_val.set_defaults(func=handle_validate)
 
     p_disp = sub.add_parser("dispatch", help="Write .codex-tasks/ order and queue to local Codex Desktop.")
-    p_disp.add_argument("command", help="ui, ux, ui,ux, direction, html, svg, or implement.")
+    p_disp.add_argument("command", help="implement, diverge, direction, ui, ux, ui,ux, critique, html, or svg.")
     p_disp.add_argument("task", help="Task description or confirmed design spec summary.")
     p_disp.add_argument("--project", default=".", help="Project root directory (must match Codex thread cwd).")
     p_disp.add_argument("--thread", help="Target Codex thread ID (auto-selected if unambiguous).")

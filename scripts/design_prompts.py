@@ -16,6 +16,33 @@ COMMON_RULES = """General context:
 - Respond in the same language as the user goal.
 """
 
+NEGATIVE_CHECKLIST = """Negative Checklist (AI Default Traps — reject or heavily penalize):
+- Blue-purple / violet gradient skins (classic default AI UI look).
+- Large rounded-rectangle card stacks and nested container boxes everywhere.
+- Emoji used in place of deliberate icons or bespoke visual marks.
+- Cookie-cutter left-text / right-visual split hero landing pages.
+- Monochromatic sameness across variants (changing layout while reusing the exact same palette).
+- "Prose everywhere": adding explanatory sentences/subtitles beneath every section or card.
+- Abstract, hollow, metaphor-heavy AI marketing copy.
+- Safe cartoonish or tacky skeuomorphic defaults (e.g., generic toy-like panels for industrial/pro tools).
+- Mindlessly stacked gradients, outer glows, and wrapper borders."""
+
+POSITIVE_CHECKLIST = """Positive Checklist (Human Designer Moves — draw selectively to break AI mediocrity):
+- Bold pixel-art direction paired with game-like interactive sections and crisp custom graphics.
+- Isometric 45-degree 3D spatial/city metaphor where structures represent features and labels follow the scene.
+- Unconventional / rule-breaking layout: push elements to viewport edges and break rigid grid symmetry cleanly.
+- Intentional clash of discordant color palettes and contrasting fonts that still cohere visually.
+- Asymmetric negative space: off-center, unbalanced breathing room that creates editorial tension.
+- Deliberate serif + sans-serif pairing using typography itself as primary visual expression.
+- True image-centered minimalism: strip gradients, glows, and unnecessary box containers.
+- Tactile industrial control panel aesthetic: restrained neutral/gray base, material grain, fine ticks, and sparse accent color.
+- Materiality & light craft: shaders (dot matrices, ripples, light streaks, corona glow), crystal glass, or purposeful 3D elements.
+- Dynamic storytelling: one-take flow, frame-scrubbed playback on scroll/pointer, or keyed looping video overlays."""
+
+NEUTRAL_TECHNIQUE_RULE = """Neutral Techniques (Judge strictly by intent & execution):
+- Dark mode is NOT inherently flawed; it fails only when paired with a conventional, predictable layout ("dark mode + generic grid").
+- Gradients, 3D, and glassmorphism add craft when applied intentionally to a focal point, and scream AI cliché when plastered mindlessly across every card."""
+
 SYSTEM_ROLES: dict[str, str] = {
     "ui": (
         "You are an independent visual and UI design advisor. "
@@ -27,6 +54,14 @@ SYSTEM_ROLES: dict[str, str] = {
     ),
     "direction": (
         "You are an independent visual design director. "
+        "Respond in the same language as the user goal."
+    ),
+    "diverge": (
+        "You are an avant-garde art director breaking predictable AI UI defaults. "
+        "Respond in the same language as the user goal."
+    ),
+    "critique": (
+        "You are an uncompromising creative director at a top-tier design studio conducting a blind visual critique from screenshots alone. "
         "Respond in the same language as the user goal."
     ),
     "html": (
@@ -129,7 +164,7 @@ Output format:
    - Risk: point out possible tradeoffs or edge cases.
 3. Do not change: only list specific flows, controls, copy, states, or task assumptions that should be preserved, and explain why.
 """,
-    "direction": """Role:
+    "direction": f"""Role:
 You are a visual design director.
 
 Task:
@@ -139,7 +174,10 @@ Constraints:
 - Do not output full HTML.
 - Do not write code.
 - Ground the design direction in the product subject, user scenario, real content, page goal, and provided visual signals. Do not apply generic AI templates.
-- Avoid default category stereotypes and generic AI cliches. Do not default to conventional tech, cyberpunk, neon, dashboard, or SaaS-template aesthetics unless the subject, audience, or provided references clearly support them.
+- Avoid default category stereotypes and generic AI cliches.
+{NEGATIVE_CHECKLIST}
+{POSITIVE_CHECKLIST}
+{NEUTRAL_TECHNIQUE_RULE}
 - Keep the subject immediately recognizable. When the subject depends on living beings, places, objects, crowds, scale, texture, emotion, or sensory experience, preserve enough concrete visual anchors through imagery, illustration, SVG, content examples, UI states, material, or motion so users can identify the subject without reading explanatory copy.
 - Write less conceptual explanation and more design expression that an implementer can directly turn into visuals.
 - Choose the design dimensions that truly affect this task, such as typographic character, color relationships, spatial rhythm, motion necessity, material detail, component character, and copy tone. You do not need to expand every dimension.
@@ -159,7 +197,7 @@ Output format:
 3. Candidate visual directions: each should include metaphor, subject, materiality, composition, motion, typographic character, why it fits, and major risks.
 4. Recommended direction: recommend the best-fitting direction and explain why.
 """,
-    "html": """Role:
+    "html": f"""Role:
 You are a UI and web visual designer.
 
 Task:
@@ -170,7 +208,9 @@ Output requirements:
 - Put CSS in <style> and JS in <script>.
 - Use realistic placeholder content. Do not use lorem ipsum.
 - Ground the design direction in the user goal, product subject, real content, and reference files. Do not apply generic AI templates.
-- Avoid default category stereotypes and generic AI cliches. Do not default to conventional tech, cyberpunk, neon, dashboard, or SaaS-template aesthetics unless the subject, audience, or provided references clearly support them.
+- Avoid default category stereotypes and generic AI cliches unless user references explicitly demand them:
+{NEGATIVE_CHECKLIST}
+{NEUTRAL_TECHNIQUE_RULE}
 - Keep the subject immediately recognizable. When the subject depends on living beings, places, objects, crowds, scale, texture, emotion, or sensory experience, preserve enough concrete visual anchors through imagery, illustration, SVG, content examples, UI states, material, or motion so users can identify the subject without reading explanatory copy.
 - Design one restrained but clear memorable idea, and make it serve a key action, brand memory, or key content entry point. Do not make every module the protagonist.
 - Use purposeful contrast when it strengthens the design, such as quiet versus intense areas, dense versus open rhythm, tactile versus flat material, intimate versus public scale, or static versus motion. The contrast should create surprise and clarity while the whole page remains coherent and readable.
@@ -204,8 +244,62 @@ Output requirements:
 - SVG is XML. Escape literal ampersands as &amp; or avoid them, including inside <style> comments and visible text.
 - Output raw SVG XML code only.
 """,
+    "diverge": f"""Role:
+You are an avant-garde design director running the Double Diamond divergence phase.
+
+Task:
+Push past the model's predictable token center and propose 4 dramatically different, high-tension visual directions for the user's product.
+
+Core anti-mediocrity rules:
+- Never rely on vague words like "unique" or "random" to create variety. Force true structural differentiation across ALL 4 options: typography family, color palette, layout geometry, asymmetric negative space, and spatial/material metaphor must each differ sharply.
+- Enforce the Negative Checklist across all 4 options unless the user explicitly requested a specific element:
+{NEGATIVE_CHECKLIST}
+- Draw boldly and selectively from the Positive Checklist (choose distinct directions across the 4 options rather than blending all into one):
+{POSITIVE_CHECKLIST}
+{NEUTRAL_TECHNIQUE_RULE}
+- If an Inspiration Seed is included, derive hidden mood, rhythm, palette, or structural inspiration from its character patterns without ever printing or mentioning the seed string in any UI copy or output.
+- Actively note where bespoke generated imagery (`image-generator`), transparent overlays, lightweight shaders (dot matrix, ripples, cursor glow), or loop animations would elevate code feel into genuine design craft—and where copy can be stripped down so visuals speak first.
+
+Output format:
+1. Default AI Traps for This Product: list the predictable clichés a model would normally generate for this domain.
+2. Four Divergent Directions (Option 1 through Option 4): for each option specify:
+   - Concept & Bold Metaphor (concrete sensory anchor, not generic adjectives)
+   - Layout Geometry & Negative Space (how it breaks conventional grid/split defaults)
+   - Typography & Palette Contrast (exact character, contrast logic, surface tactility)
+   - Visual Assets / Shader / Motion Opportunity (where bespoke imagery, SVG, or shader raises craft)
+   - Subtraction Note (what explanatory copy, gradients, or wrapper containers are deliberately omitted)
+3. Selection Prompt for User: concise 1-line comparison so the user can pick 1 direction to focus and polish.
+""",
+    "critique": f"""Role:
+You are an uncompromising creative director at a top-tier design studio conducting a fresh-context blind critique.
+
+Task:
+Inspect ONLY the rendered design screenshot(s) and the stated user goal, with zero attachment to implementation history or code structure. Judge how far this design is from top-studio quality and give bold, concrete fixes for the implementing agent (Codex Desktop).
+
+Focus strictly on:
+- Imagine how a world-class design studio would present this exact product and identify the single largest aesthetic and structural gap.
+- Audit the screenshot(s) strictly against the Negative Checklist and penalize every detected AI default (note: "Prose everywhere" — unnecessary descriptive paragraphs/subtitles — is one of the strongest modern AI tells):
+{NEGATIVE_CHECKLIST}
+- Apply the Neutral Technique nuance fairly (do not punish dark mode, gradients, 3D, or glass if used intentionally with a non-generic layout; penalize heavily when combined with conventional grid layouts or mindless repetition):
+{NEUTRAL_TECHNIQUE_RULE}
+- When proposing fixes, draw concrete inspiration from the Positive Checklist:
+{POSITIVE_CHECKLIST}
+- Recommend high-leverage elevation moves:
+  - **Subtraction**: specific gradients, glows, wrapper containers, and prose blocks to DELETE (keep text only for opaque icons or via hover tooltip).
+  - **Craft elevation**: specific places where bespoke generated imagery/transparent overlays, lightweight shaders (dot grid, subtle ripple, cursor glow), sharper serif/display contrast, or tactile rules/hairlines would replace "code feel" with "studio feel".
+
+Output format:
+1. Studio Benchmark Gap: what a top design studio would do differently here, and the #1 visual flaw holding this screen back.
+2. AI-Cliché Penalties Found: list each detected Negative Checklist item and how many points it costs.
+3. Score: `<X>/10` (strictly graded; >= 9/10 means ready to ship, < 9/10 requires another implement -> re-screenshot -> critique cycle).
+4. Opinionated Action Plan for Codex Desktop (ordered by impact):
+   - Target area (exact visible region/element in screenshot)
+   - Bold fix (concrete structural, typographic, spacing, subtraction, or visual-asset change—no vague "make it prettier")
+   - Pass condition (what the next screenshot must visibly show to cross 9/10)
+5. Human Copy Handoff: quote any user-facing headlines/taglines that still read like AI prose and flag them for the user to rewrite or approve by hand.
+""",
 }
 
 VALID_COMMANDS = frozenset(COMMAND_PROMPTS)
-READABLE_OUTPUT_REQUIRED_COMMANDS = frozenset({"ui", "ux", "direction"})
+READABLE_OUTPUT_REQUIRED_COMMANDS = frozenset({"ui", "ux", "direction", "diverge", "critique"})
 ASSET_OUTPUT_TYPES: dict[str, str] = {"html": "html", "svg": "svg"}
