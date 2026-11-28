@@ -17,7 +17,7 @@ This skill adapts `oil-oil/grok-designer` (originally Gemini Designer) and its D
 - **Codex Desktop (`codex.exe queue --thread <THREAD_ID> --resume`)** executes project source changes, shaders/craft polish, subtraction cleanup, and local tests via `.codex-tasks/` orders—using your local Codex Desktop session with **no ZenMux/Grok API keys**.
 - Compatible with `codex-orchestrator` rules (baseline protection, strict allowlists, no `git commit`, max 2 rework rounds).
 
-Read [references/prompts.md](./references/prompts.md) for the 8 design commands plus the explicit **Negative Checklist (AI Default Traps)**, **Positive Checklist (Human Designer Moves)**, and **Neutral Intentional-Use Rule**, [references/design-methodology.md](./references/design-methodology.md) for the Double Diamond playbook, and [references/codex-handoff.md](./references/codex-handoff.md) for the Codex Desktop handoff, blind-subagent critique loop, and rework protocol.
+Read [references/prompts.md](./references/prompts.md) for the 8 design commands plus the **Negative Checklist (AI Default Traps)**, **Positive Checklist (Human Designer Moves)**, and **Neutral Intentional-Use Rule**, [references/craft-patterns.md](./references/craft-patterns.md) for studio typography/motion archetypes and 7 real visual/CSS QA traps (`@layer base`, closed `z-index`, contrast, clipping bounds), [references/design-methodology.md](./references/design-methodology.md) for the Double Diamond playbook, and [references/codex-handoff.md](./references/codex-handoff.md) for the Codex Desktop handoff, 3-step visual audit rule, blind-subagent critique loop, and rework protocol. When drafting a spec or HTML mockup in a specific visual archetype, read only the matching template under [examples/README.md](./examples/README.md) on demand.
 
 ## Helper CLI (`scripts/codex_designer.py`)
 
@@ -40,8 +40,8 @@ Run with Python 3.11+ from the skill's `scripts/` directory:
    - Bind `<THREAD_ID>` via `threads --cwd` and dispatch via `dispatch implement ...` with exact UI/UX specs, reuse-existing-tokens reminder, and "Do not change" preservation items.
    - During polish, actively break pure "code feel" where it adds focal value: generate bespoke assets/transparent overlays with `image-generator` or specify lightweight shaders (dot grid, ripples, cursor glow) on one primary focal point.
 4. **Fresh-Context Blind Critique Loop (`critique`, >= 9/10 Gate)**:
-   - Open the live app with the `browser` subagent, test key flows, and capture screenshots.
-   - For unbiased review, invoke a **fresh `invoke_subagent` with ONLY the screenshot(s) and user goal** (no code or conversation history) using the `critique` rubric: compare against a top design studio, penalize AI clichés, score `X/10`, and produce bold, concrete fixes.
+   - Open the live app with the `browser` subagent, wait for entrance stagger/clip animations to settle, test key flows, verify computed spacing/layer visibility (`z-0` / `z-10` / `@layer base`), and capture screenshots.
+   - For unbiased review, invoke a **fresh `invoke_subagent` with ONLY the screenshot(s) and user goal** (no code or conversation history) using the `critique` rubric: compare against a top design studio, penalize AI clichés, check production visual QA traps (`Screenshot -> Design Spec -> Source`), score `X/10`, and produce bold, concrete fixes.
    - If `< 9/10`, also pair with `ui,ux` checks (UX structural choices take priority over UI polish) and dispatch `--round 2` to Codex Desktop (max 2 auto-rework rounds).
 5. **Final Subtraction & Human Copy Handoff**:
    - Before concluding, run a subtraction check: strip unnecessary explanatory prose, gradients, glows, and wrapper containers; keep text only for opaque icons or hover tooltips.

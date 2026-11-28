@@ -670,7 +670,15 @@ def build_codex_task_order(
             "- 优先复用项目既有组件、CSS 变量/Token、布局模式与交互规范，禁止另起炉灶重写无关架构。\n"
             "- 同时兼顾任务流状态反馈（loading / error / empty / success / disabled / hover / focus / active）。"
         )
-        design_criteria = "遵循任务目标中给出的 UI/UX 改动项与「Do not change」保护清单。"
+        design_criteria = (
+            "遵循任务目标中给出的 UI/UX 改动项与「Do not change」保护清单。\n\n"
+            "### 工程防坑与视觉 QA 硬约束（来自 196 站实战复盘）\n"
+            "1. **Tailwind v4 层叠保护**：全局 reset（如 `*, *::before, *::after { margin: 0; padding: 0; }`）必须包裹在 `@layer base { ... }` 内，禁止写在层外压零 `p-*`/`m-*` 间距。\n"
+            "2. **封闭层级栈（防视频/背景遮挡）**：全屏背景视频或画布必须显式加 `z-0`，前景内容区加 `relative z-10`，抽屉/弹窗加 `z-50`。\n"
+            "3. **严禁未授权装饰**：严格遵守纯色背景或 `no overlay` 要求，不擅自加环境辉光、额外渐变遮罩或多余套娃边框。\n"
+            "4. **几何与裁剪边界**：滚字/翻转动画外层固定高度并加 `overflow-hidden`；CTA 药丸按钮约束宽度（`w-fit` / `min-w`）防整行拉满；偏移箭头图标确认有 `position: absolute`。\n"
+            "5. **可读对比度与资源稳健性**：浅底或亮视频前景文字保证清晰对比度（必要时加 `drop-shadow` 或极性翻转）；资产使用相对路径 `./`；外部图片保留主地址并配 `onError` 兜底；字体若做开源替代需在源码注释披露。"
+        )
     else:
         criteria_blocks = []
         for cmd in commands:

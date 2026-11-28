@@ -8,9 +8,11 @@ $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $TargetDir "scripts") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $TargetDir "references") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $TargetDir "examples") | Out-Null
 
 Copy-Item -Force (Join-Path $RepoRoot "SKILL.md") (Join-Path $TargetDir "SKILL.md")
 Copy-Item -Force (Join-Path $RepoRoot "references\*") (Join-Path $TargetDir "references")
+Copy-Item -Force (Join-Path $RepoRoot "examples\*") (Join-Path $TargetDir "examples")
 
 $ScriptFiles = @("codex_designer.py", "design_prompts.py", "codex-designer", "codex-designer.cmd")
 foreach ($file in $ScriptFiles) {

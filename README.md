@@ -8,8 +8,9 @@
 
 1. **双钻石 4 阶段（发散 → 聚焦 → 打磨 → 收敛）**：用 `diverge` 强制拉出 4 个字体/配色/布局/负空间完全不同的方案；挑中张力方向后聚焦细化，并主动用 `image-generator` 生图/透明素材或轻量化着色器抬升“代码感”；最后做减法并把核心文案交还给人定稿。
 2. **空上下文 10 分制盲审（`critique`）**：主对话带着历史代码包袱容易“在旧方案上雕花”。验收时先由 Antigravity 内置 `browser` 子代理打开真实页面交互并截图，再新开一个**只看截图、不看代码**的空上下文子代理按顶级设计工作室标准打分（满分 10 分，**≥ 9 分才过关**），抓出 AI 味并给出敢破敢立的可执行改法，派回 Codex Desktop 迭代。
-3. **零外部 API 费用**：Antigravity 当前模型与本地 Codex Desktop 天然构成跨模型互补，全流程走你本机登录态，不读也不存任何外部 API Key。
-4. **无缝兼容 `codex-orchestrator`**：继续沿用 `.codex-tasks/` 任务单、未提交基线保护、严格文件白名单、禁止 `git commit` 与最多 2 轮自动返工闭环，并动态定位最新 `OpenAI.Codex` Appx 路径下的 `codex.exe`。
+3. **196 站实战提炼的工程与视觉防坑库（`craft-patterns.md` + 派单硬约束）**：吸纳 `motionsites-196-complete` 196 个真实前端构建与 17 道 QA 闸门复盘——内置 6 套工作室级字体/动效原型（如 `Instrument Serif` + `Barlow`、`cubic-bezier(0.22, 1, 0.36, 1)` 缓动、鼠标/滚动逐帧驱动、克制液态玻璃），并在每份 Codex 任务单自动注入防坑硬约束（Tailwind v4 `@layer base` 防间距归零、`z-0 / relative z-10` 防视频盖死前景、禁止未授权环境辉光、对比度与 `onError` 兜底），同时在浏览器验收时落实「先截图 → 再查设计单 → 再核源码」三步互证以消除 49% 误报。
+4. **零外部 API 费用**：Antigravity 当前模型与本地 Codex Desktop 天然构成跨模型互补，全流程走你本机登录态，不读也不存任何外部 API Key。
+5. **无缝兼容 `codex-orchestrator`**：继续沿用 `.codex-tasks/` 任务单、未提交基线保护、严格文件白名单、禁止 `git commit` 与最多 2 轮自动返工闭环，并动态定位最新 `OpenAI.Codex` Appx 路径下的 `codex.exe`。
 
 ## 核心模式一览（8 种设计模式 + `implement` 派单）
 
@@ -31,9 +32,17 @@ codex-designer/
 ├── SKILL.md                         # Antigravity Skill 入口指令
 ├── README.md                        # 本说明文档
 ├── references/
+│   ├── craft-patterns.md            # 8 大实测流派原型、7 大真实 CSS/图层防坑与三步审计法
 │   ├── design-methodology.md        # 双钻石流程、8 组实战提示词、生图/着色器与减法收尾指南
 │   ├── prompts.md                   # 8 种设计模式与反 AI 模板准则速查
 │   └── codex-handoff.md             # Codex Desktop 派单、空上下文盲审闭环与浏览器验收协议
+├── examples/
+│   ├── README.md                    # 5 套脱敏黄金规格提示词范本索引（按需读取）
+│   ├── 01-obsidian-architectural-grid.md
+│   ├── 02-daylight-editorial-serif.md
+│   ├── 03-highkey-alabaster-hud.md
+│   ├── 04-kinetic-magazine-stagger.md
+│   └── 05-tactile-paper-directory-and-cards.md
 ├── scripts/
 │   ├── codex_designer.py            # 核心 CLI（自检、线程查找、上下文打包、HTML/SVG 校验、Codex 派单）
 │   ├── design_prompts.py            # 8 大设计模式系统提示词模板库

@@ -34,6 +34,8 @@ This protocol integrates `codex-designer` with the user's `codex-orchestrator` r
    - The user's product goal
    gives you true **stateless cross-model blind review** matching `grok-designer`'s original insight.
 2. **Score >= 9/10 & Subtraction Pass**:
+   - Before declaring any visual defect from a screenshot, follow the **3-Step Audit Rule** (`Screenshot -> Design Spec / Prohibitions -> Source`) and wait for stagger/clip entrance animations to settle so intentional muted hierarchy or animation mid-frames are not misflagged (eliminates ~49% false positives).
+   - Verify live CSS/layer health in `browser`: check `@layer base` spacing (`getComputedStyle` non-zero padding/margin), closed `z-0 / relative z-10 / z-50` stacking so background video never covers foreground content, CTA pill width bounds, and contrast over bright surfaces/media.
    - If the reviewer scores `< 9/10` or flags AI clichés ("prose everywhere", gradients/glows, redundant rounded boxes, emoji icons), turn its concrete action plan into `.codex-tasks/<NNN>-<slug>-rework-r1.md` via `dispatch ... --round 2`.
    - Re-verify in `browser` after Codex finishes. Cap automatic rework at 2 rounds (`--round 3` max); if still `< 9/10`, present the score, screenshot findings, and remaining trade-offs directly to the user.
 3. **Wait cleanly after `dispatch`**:

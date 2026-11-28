@@ -101,6 +101,11 @@ class CommandAndContextTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             files = list((root / ".codex-designer").glob("*-html.md"))
             self.assertEqual(len(files), 1)
+            html_packet = files[0].read_text(encoding="utf-8")
+            self.assertIn("@layer base", html_packet)
+            self.assertIn("cubic-bezier(0.22, 1, 0.36, 1)", html_packet)
+            self.assertIn("--radius: 0", html_packet)
+            self.assertIn("Logoipsum", html_packet)
 
     def test_prepare_diverge_with_auto_seed_and_critique_blind_review(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -151,6 +156,8 @@ class CommandAndContextTests(unittest.TestCase):
             self.assertIn("9/10", crit_text)
             self.assertIn("Prose everywhere", crit_text)
             self.assertIn("Dark mode is NOT inherently flawed", crit_text)
+            self.assertIn("Studio Craft Archetypes", crit_text)
+            self.assertIn("relative z-10", crit_text)
 
 
 class ValidationTests(unittest.TestCase):
@@ -288,6 +295,9 @@ class CodexThreadAndDispatchTests(unittest.TestCase):
             content = task_file.read_text(encoding="utf-8")
             self.assertIn("严禁执行 `git commit`", content)
             self.assertIn("001-hero-polish-report-r1.md", content)
+            self.assertIn("@layer base", content)
+            self.assertIn("relative z-10", content)
+            self.assertIn("严禁未授权装饰", content)
 
             # Rework round 2 uses same task ID and produces -rework-r1.md / -report-r2.md
             rc_r2 = cd.main(
@@ -323,6 +333,25 @@ class CodexThreadAndDispatchTests(unittest.TestCase):
                         "--dry-run",
                     ]
                 )
+
+
+class ExamplesHygieneTests(unittest.TestCase):
+    def test_gold_spec_templates_exist_and_have_no_hotlinks_or_placeholders(self) -> None:
+        examples_dir = pathlib.Path(__file__).resolve().parents[1] / "examples"
+        self.assertTrue((examples_dir / "README.md").is_file())
+        templates = sorted(p for p in examples_dir.glob("0*.md"))
+        self.assertEqual(len(templates), 5)
+        for path in templates:
+            text = path.read_text(encoding="utf-8")
+            lowered = text.lower()
+            self.assertIn("## Palette & Tokens", text, msg=path.name)
+            self.assertIn("## Typography", text, msg=path.name)
+            self.assertIn("## Explicit Prohibitions", text, msg=path.name)
+            self.assertIn("## Copyable Spec Prompt Skeleton", text, msg=path.name)
+            self.assertNotIn("cloudfront.net", lowered, msg=path.name)
+            self.assertNotIn("higgs.ai", lowered, msg=path.name)
+            self.assertNotIn("lorem ipsum", lowered, msg=path.name)
+            self.assertNotIn("logoipsum", lowered, msg=path.name)
 
 
 if __name__ == "__main__":

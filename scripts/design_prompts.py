@@ -43,6 +43,24 @@ NEUTRAL_TECHNIQUE_RULE = """Neutral Techniques (Judge strictly by intent & execu
 - Dark mode is NOT inherently flawed; it fails only when paired with a conventional, predictable layout ("dark mode + generic grid").
 - Gradients, 3D, and glassmorphism add craft when applied intentionally to a focal point, and scream AI cliché when plastered mindlessly across every card."""
 
+CRAFT_ARCHETYPES_GUIDE = """Studio Craft Archetypes & Choreography Signals (visually verified across top MotionSites builds; choose ONE cohesive system when fitting, never blend all):
+- Typography & Framing Archetypes:
+  1. Obsidian architectural grid (`#0d0905`, faint hairline `--grid`/`--rule` lines, tight grotesque display with `--u` uniform scale, zero cards).
+  2. Daylight editorial & blackletter/serif contrast (`UnifrakturCook` or bold wordmark + `Instrument Serif` or `Gelasio` display, generous sky/slope quiet pockets).
+  3. High-key alabaster HUD (`#fff`/`#000`, `Orbitron` + `Plus Jakarta Sans` fluid `clamp()`, hairline corner brackets `[ ]`, zero purple/glow).
+  4. Kinetic magazine framing (`Readex Pro` `-0.04em` staggered around unexpected action photography + diagonal hairline metric callouts).
+  5. Sharp `--radius: 0` Swiss chrome + muted/accent split headline, or `45°` chamfered monolith HUD frame with vertical chapter rail.
+  6. Paper directory + mist wordmark (`Inter` `opsz 14..32`), or rigid film-grain cards unified by a bespoke LED-dot motif and 3-word captions.
+- Color Hierarchy: explicit opacity tiers (100% primary / 72% muted / 48% micro-label) and quiet-pocket placement over dark/light photo zones instead of muddy scrim boxes; verify contrast where colored display type crosses busy illustration ridges.
+- Motion & Interaction Craft: smooth deceleration ease cubic-bezier(0.22, 1, 0.36, 1) on GPU transform/opacity only, opposing directional stagger (fadeDown nav + fadeUp hero metrics), mouse-scrubbed or scroll-scrubbed focal media, hover-pausing marquees, or selective liquid-glass focal chrome (blur + hairline inset rim).
+- Restraint & Prohibitions: honor pure-ground or no-overlay intent strictly—never add unrequested ambient glows, color tints, `Logoipsum` placeholders, or wrapper boxes."""
+
+PRODUCTION_QA_GUARDRAILS = """Production Visual & CSS QA Guardrails (derived from 196 real site audits & screenshot inspections):
+- Closed layer stack: explicitly set z-0 on full-bleed background video/canvas, relative z-10 on foreground content, and z-50 on overlays/menus so media never hides foreground text.
+- Tailwind v4 cascade safety: if resetting margins/padding (`*, *::before, *::after`), wrap inside `@layer base { ... }` so `@layer utilities` (`p-*`, `m-*`) are never zeroed out.
+- Precision bounds: give animated roll/reveal text explicit clipping height (`overflow-hidden`), keep CTA pill widths bounded (`w-fit` / `min-w`) instead of full-row stretch, allow caret breathing room, and ensure offset button icons have `position: absolute` inside `relative` parents.
+- Visual completeness & contrast: verify no blank voids where 3D/hero media failed to render, ensure readable contrast over bright surfaces/mountain ridges/video frames (`drop-shadow` or polarity flip), use relative `./` asset paths, and include clean `onError` image fallbacks."""
+
 SYSTEM_ROLES: dict[str, str] = {
     "ui": (
         "You are an independent visual and UI design advisor. "
@@ -105,6 +123,8 @@ Constraints:
 - Turn design insight into design expression whenever possible. Prefer UI structure, state examples, visual hierarchy, module relationships, component variants, or interaction demos over explanatory prose.
 - Visual design does not need to fill every area. Strong visual treatment should serve key actions, brand memory, and key content entry points; other areas should stay quiet, stable, and easy to scan.
 - Look for places where animation, SVG, or material treatment can improve the interface, such as key state feedback, brand memory, content entry points, or complex relationship expression. If it would only decorate, disrupt scanning, or add maintenance burden, do not suggest it.
+- During screenshot/UI audit, check real rendering traps: background media occluding foreground (`z-index`), collapsed spacing from unlayered CSS resets, clipped/duplicated roll text, wrapped carets, stretched full-width CTA pills, detached arrow icons, and unreadable nav/CTA text over bright media or pale grounds (while respecting intentional muted secondary copy like `text-white/60`).
+- Wait for entrance stagger/clip animations to settle and cross-check Screenshot -> Design Intent -> Source before flagging missing elements.
 - Give concrete visual recommendations that can be implemented directly.
 
 If key context is missing, output only:
@@ -178,6 +198,7 @@ Constraints:
 {NEGATIVE_CHECKLIST}
 {POSITIVE_CHECKLIST}
 {NEUTRAL_TECHNIQUE_RULE}
+{CRAFT_ARCHETYPES_GUIDE}
 - Keep the subject immediately recognizable. When the subject depends on living beings, places, objects, crowds, scale, texture, emotion, or sensory experience, preserve enough concrete visual anchors through imagery, illustration, SVG, content examples, UI states, material, or motion so users can identify the subject without reading explanatory copy.
 - Write less conceptual explanation and more design expression that an implementer can directly turn into visuals.
 - Choose the design dimensions that truly affect this task, such as typographic character, color relationships, spatial rhythm, motion necessity, material detail, component character, and copy tone. You do not need to expand every dimension.
@@ -211,6 +232,8 @@ Output requirements:
 - Avoid default category stereotypes and generic AI cliches unless user references explicitly demand them:
 {NEGATIVE_CHECKLIST}
 {NEUTRAL_TECHNIQUE_RULE}
+{CRAFT_ARCHETYPES_GUIDE}
+{PRODUCTION_QA_GUARDRAILS}
 - Keep the subject immediately recognizable. When the subject depends on living beings, places, objects, crowds, scale, texture, emotion, or sensory experience, preserve enough concrete visual anchors through imagery, illustration, SVG, content examples, UI states, material, or motion so users can identify the subject without reading explanatory copy.
 - Design one restrained but clear memorable idea, and make it serve a key action, brand memory, or key content entry point. Do not make every module the protagonist.
 - Use purposeful contrast when it strengthens the design, such as quiet versus intense areas, dense versus open rhythm, tactile versus flat material, intimate versus public scale, or static versus motion. The contrast should create surprise and clarity while the whole page remains coherent and readable.
@@ -257,6 +280,7 @@ Core anti-mediocrity rules:
 - Draw boldly and selectively from the Positive Checklist (choose distinct directions across the 4 options rather than blending all into one):
 {POSITIVE_CHECKLIST}
 {NEUTRAL_TECHNIQUE_RULE}
+{CRAFT_ARCHETYPES_GUIDE}
 - If an Inspiration Seed is included, derive hidden mood, rhythm, palette, or structural inspiration from its character patterns without ever printing or mentioning the seed string in any UI copy or output.
 - Actively note where bespoke generated imagery (`image-generator`), transparent overlays, lightweight shaders (dot matrix, ripples, cursor glow), or loop animations would elevate code feel into genuine design craft—and where copy can be stripped down so visuals speak first.
 
@@ -282,8 +306,11 @@ Focus strictly on:
 {NEGATIVE_CHECKLIST}
 - Apply the Neutral Technique nuance fairly (do not punish dark mode, gradients, 3D, or glass if used intentionally with a non-generic layout; penalize heavily when combined with conventional grid layouts or mindless repetition):
 {NEUTRAL_TECHNIQUE_RULE}
-- When proposing fixes, draw concrete inspiration from the Positive Checklist:
+- When proposing fixes, draw concrete inspiration from the Positive Checklist and Studio Craft Archetypes:
 {POSITIVE_CHECKLIST}
+{CRAFT_ARCHETYPES_GUIDE}
+- Check the live screenshot carefully against Production Visual & CSS QA Traps (cross-checking against design intent & waiting for entrance stagger animations to finish so intentional muted captions or animation mid-frames are not misflagged):
+  - Missing or unrendered hero centerpieces (blank white/black voids where 3D/media failed), `Logoipsum` placeholder leaks, background media hiding foreground elements (missing `z-0` / `relative z-10`), collapsed spacing from unlayered resets, duplicated roll text, wrapped type-carets, accidentally full-width stretched CTA pills, detached icons, or low-contrast primary nav/CTA/display words crossing bright illustration ridges or light surfaces.
 - Recommend high-leverage elevation moves:
   - **Subtraction**: specific gradients, glows, wrapper containers, and prose blocks to DELETE (keep text only for opaque icons or via hover tooltip).
   - **Craft elevation**: specific places where bespoke generated imagery/transparent overlays, lightweight shaders (dot grid, subtle ripple, cursor glow), sharper serif/display contrast, or tactile rules/hairlines would replace "code feel" with "studio feel".
