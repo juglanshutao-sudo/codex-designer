@@ -1,6 +1,6 @@
 # Gold Template 02 — Daylight Editorial Serif
 
-Inspired by visually verified benchmark `187-vinyl`. Ideal for culture/music apps, editorial consumer products, artisan brands, and lifestyle flagships escaping dark-mode clichés.
+A visual starting point for culture, music, editorial tools, and image-led experiences with a light and spacious composition.
 
 ## Palette & Tokens
 

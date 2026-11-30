@@ -1,68 +1,36 @@
-# Studio Craft Patterns & Production QA Guardrails
+# 视觉语言与运行检查
 
-Distilled from `motionsites-196-complete`—combining global telemetry across all 196 prompts, the 17-gate QA audit reports, AND direct visual inspection of 30 clean `PASS` desktop builds to isolate the top visually-verified benchmarks and reject silent failures.
+以下是可选的设计手法，不是审美排名、已验证的成功率或指定外观。结合题目选一个方向，必要时创造新的方向。
 
-## 1. Eight Visually-Verified Studio Archetypes (from Top MotionSites Builds)
+## 视觉语言
 
-Choose **one** cohesive archetype during `diverge` / `direction` / `html` instead of blending everything together:
+| 方向 | 可采用的组织方法 | 适合表达 |
+|---|---|---|
+| 黑曜石建筑网格 | 温黑底、细线、紧凑标题、明确留白 | 空间、结构、精密系统 |
+| 日光编辑式 | 浅底、衬线与无衬线对照、图文节奏 | 叙事、档案、观察 |
+| 单色实体物件 | 低饱和场景、触感对象、极简导航 | 单一对象的探索与操作 |
+| 切角仪器面板 | 统一切角、刻度、局部高亮、清楚状态 | 仿真、机器人、参数实验 |
+| 高明度几何 HUD | 明暗对照、细括号、流动字号 | 空间定位、状态读数 |
+| 动态杂志 | 非对称构图、动作焦点、少量数据标注 | 游戏、运动、动势 |
+| 纸墨目录 | 纸色、严整索引、少量点阵或印刷纹理 | 搜索、收藏、生成作品归档 |
+| 瑞士式无圆角 | 清楚网格、少量强调色、层级明确 | 数据与高密度工具 |
 
-1. **Obsidian Architectural Grid (`061-atelier-unit`, visual 9.5/10)**
-   - **Palette & Grid**: Warm obsidian `#0d0905` / `#130e09`, faint vertical grid lines (`rgba(255,255,255,0.0265)`), single crisp horizontal hairline (`rgba(255,255,255,0.115)`), `#fcfcfc` inverse menu pill.
-   - **Type & Craft**: Tight neo-grotesque display with `--u` uniform viewport scaling (`min(100vw / 1280, var(--vh) * 100 / 800)`), `text-rendering: geometricPrecision`, `font-kerning: normal`, crisp `1px solid` focus rings, backlit rim lighting—zero card boxes.
-2. **Daylight Editorial & Blackletter/Serif Contrast (`187-vinyl`, visual 9.5/10)**
-   - **Palette & Mood**: Sunlit sky-blue `#dbe6ee` and warm daylight staging with `#0b0b0c` ink—proving daylight airiness beats default dark gradients.
-   - **Type**: Expressive blackletter wordmark (`UnifrakturCook`) paired with tall **Instrument Serif** headline and quiet **Instrument Sans** nav, keeping generous sky negative space.
-3. **Monochrome Surreal Prop & Bare Comma Nav (`158-retro-futurist`, visual 9.5/10)**
-   - **Layout & Nav**: Warm putty monochrome canvas, bare comma-separated nav (`Labs, Studio, Openings, Shop`), underlined CTA link, tactile physical prop portrait.
-   - **Micro-Craft**: Intentional soft-blur lead-in line above crisp body copy and compact rounded pills (including a copy-email pill).
-4. **Chamfered HUD & Architectural Monolith (`124-monolith-hero`, visual 9.0/10)**
-   - **Geometry**: Midnight-slate focal object reflected in water; unified `45°` chamfered corners on the outer hairline frame, notched `ENTER`, `#f2e2dc` blush-stone `MENU`, and action CTA + vertical left chapter rail.
-5. **High-Key Alabaster Fashion HUD (`173-synth-mode`, visual 9.0/10)**
-   - **Anti-Cyberpunk Rule**: Pure `#ffffff` ground + `#000000` ink (`no purple, no cream, no cards-as-decoration, no glow effects`).
-   - **Type & Framing**: **Orbitron** display + **Plus Jakarta Sans** body scaled continuously via `clamp()`, framed with hairline corner brackets `[ ]` and micro pixel glyph accents.
-6. **Kinetic Magazine Framing (`015-securify-hero`, visual 9.0/10)**
-   - **Anti-Cliché Staging**: Uses dynamic action photography (snowboarder on `#000` ground) instead of padlocks/shields for data security.
-   - **Type & Callouts**: **Readex Pro** `.hero-title` (`letter-spacing: -0.04em; line-height: 0.95`) staggered asymmetrically around the subject + subtle diagonal hairline metric annotations (`+65k`, `+1.5b`).
-7. **Paper Directory + Wordmark-in-Mist (`121-macos-widget`) & LED-Dot Grain Cards (`114-intelligent-performance`)**
-   - **Directory + Atmosphere (`121`)**: Pale paper (`#e3e3e0`) 4-column directory and crisp `1px` status pills dissolving smoothly into a blue-hour landscape with oversized frosted wordmark behind mist (**Inter** `opsz 14..32`).
-   - **Tactile Cards Done Right (`114`)**: Paper-gray canvas + custom LED-dot display wordmark echoing across 3 rigid (`429×554`) film-grain gradient cards (`118 ms` arc, `24 M` bar, `16 K` node lines) with ultra-terse 3-word captions.
-8. **Sharp Radius-0 Swiss Chrome (`104-growth-decisions`) & Quiet-Pocket Editorial (`072-camper-overnight`)**
-   - **Radius-0 Chrome (`104`)**: `--radius: 0` square buttons (`#006cd2` cobalt) and split-tone headline over analog film-grain landscape (always check contrast where colored headline text crosses busy mid-illustration ridges!).
-   - **Quiet-Pocket Placement (`072`)**: **Gelasio** bold serif (`#fff`) + **Outfit** body anchored in the quiet dark mountain slope of a `#0b1a2b`/`#f15a3c` scene—no dark backdrop card needed.
+像素、等轴测或三维表达也可采用。字体、素材及文字需要支持实际内容；例图所用拉丁字体不自动覆盖中文。给每个设计决定一个与核心体验相关的理由。
 
-## 2. Choreography & Layering Discipline
+## 动效与分层
 
-- **Signature Ease**: `cubic-bezier(0.22, 1, 0.36, 1)` — crisp launch with silky deceleration across stagger entrances (`fadeDown` nav `delay: i * 0.1s` paired with `fadeUp` metrics `delay: i * 0.12s`).
-- **GPU-Only Animation Path**: Animate `transform` and `opacity` only; keep animations off layout/paint properties.
-- **Closed Z-Index Stack**: Explicitly define layer ownership on full-bleed stages:
-  `media/canvas (fixed/absolute inset-0 z-0)` -> `optional intentional scrim` -> `foreground content (relative z-10)` -> `drawer/modal (fixed z-50)`.
-- **Zero Unsolicited Decorations**: Honor `pure black`, `no overlay`, and `do NOT` rules strictly—never invent ambient glows, gradient washes, or extra wrapper borders that were not designed.
+优先让常规界面过渡使用 `transform` 和 `opacity`，减少不必要的布局工作。仿真、Canvas、着色器或图表可以使用合适的渲染方法，需实际测量表现。提供适用的暂停和减少动态效果，不能把入场动画作为读取内容的必经等待。
 
-## 3. Seven Real Visual/CSS QA Traps (Never Ship These)
+为背景媒体、前景和浮层确定层级所有者。`0 / 10 / 50` 可以是局部约定，真正行为取决于 stacking context；不能仅靠类名确认可见性。实际检查菜单、弹窗、Canvas、定位父级与滚动时的遮挡。
 
-1. **Tailwind v4 Unlayered Reset Collapsing All Spacing**:
-   - Bare `*, *::before, *::after { margin: 0; padding: 0; }` beats `@layer utilities` and zeros out every `p-*` / `m-*` class.
-   - **Fix**: Always wrap resets in `@layer base { ... }` and verify live `getComputedStyle(el).paddingLeft` in `browser`.
-2. **Background Media Occluding Foreground (`z-index` Bug)**:
-   - Positioned background `<video>` / `<canvas>` without `z-0` covers static foreground UI 100% while DOM `innerText` checks still report pass.
-   - **Fix**: Always set `z-0` on background media and `relative z-10` on foreground sections, and verify visibly via screenshot.
-3. **Animated Roll/Reveal Text Duplicating Lines**:
-   - Text-roll wrappers missing explicit clipping height (`h-[20px] overflow-hidden`) render stacked duplicate labels and stretch pill heights.
-4. **Wrapped Carets & Over-Stretched Flex Pills**:
-   - Tight fixed widths push typewriter carets onto a second line; unconstrained flex CTAs stretch pills to full container width (`560px` instead of `210px`). Constrain CTA width (`w-fit` / `min-w-[...]`).
-5. **Detached Offset Arrow Icons**:
-   - Offset SVG icons copied without `position: absolute` inside a `relative` button render clipped at the top-left corner.
-6. **Silent Contrast Failure on Bright Frames or Pale Grounds**:
-   - White nav/CTA text over `#F2F1F0` or bright aerial media becomes invisible (`1.13:1`). Add `drop-shadow` over dynamic media or flip text polarity (`#1D3045` -> `#fff`) across bright-to-dark transitions. Distinguish deliberate low-emphasis hierarchy (`text-white/60`) from broken primary nav/CTA contrast.
-7. **Broken Relative Paths, Fake Fonts, Placeholder Leaks & Missing Hero Media**:
-   - Use `./` relative asset paths (never root `/...` which breaks under subpaths or `file://`).
-   - Substitute unavailable commercial fonts with real SIL OFL fonts + source comment disclosure (never fake font files).
-   - Keep primary external image URLs with clean `onError` initial/placeholder fallbacks so 403/404 URLs never spill broken alt text.
-   - Watch for **missing hero centerpieces** (e.g. blank white/black voids where 3D/media assets failed to load) and **placeholder wordmarks** (`Logoipsum`) that slip past static regex checks (`lorem ipsum`)—only real screenshot review catches them!
+## 运行时常见检查
 
-## 4. Three-Step Visual Audit Rule (Avoid 49% False Positives)
+1. **间距与级联**：如果项目使用 Tailwind v4，检查 reset 所在的 cascade layer 是否压过 utilities；使用实际框架约定并检查计算样式。不要给其他框架机械套用同一修复。
+2. **文字裁切**：滚动、滚字或 reveal 效果在稳定状态是否仍有重影、断行或截字。测试中文和较长内容。
+3. **控件边界**：按钮是否被 flex 拉伸、光标是否换行、图标是否脱离定位父级，焦点是否可见。
+4. **动态背景可读性**：主文字和操作在亮暗帧上都需可读；适当调整位置、极性或背景。不能假设一个阴影已解决对比度。
+5. **资源与子路径**：按照实际构建工具的 base/public path 约定加载素材；如果需要子目录部署，实际在该路径检查。处理加载失败，不能以空白区域当成已实现的主视觉。
+6. **字体与内容**：确认真实字体能加载且许可适用；无法使用时声明回退。不得伪造字体文件、项目指标、用户评价或真实接口结果。
+7. **适用状态**：桌面、小屏、键盘/触屏、空数据、错误、加载、成功与 reduced-motion 按项目需要检查。
 
-When `critique` or `ui` inspects a live screenshot:
-1. **Wait for entrance stagger / clip-path animations to settle** before judging elements missing or faint; distinguish video/media codec limits in headless sandboxes from real CSS defects.
-2. **Cross-check three sources**: Screenshot + `getComputedStyle` / bounding-box -> Confirmed Design Spec & Prohibitions -> Source Code.
-3. Never report an intentional spec rule (such as `text-white/60` secondary captions or deliberate edge overlap) as a bug—focus strictly on verified visual, hierarchy, contrast, or layout defects.
+视觉检查先等待动画稳定，再看截图。盲审者独立描述观察；实现者随后结合设计要求、计算样式、边界和源码确认原因。把观察、原因推断、已复现的问题分开记录；不要把有意的次要层级当成缺陷，也不要因“这是设计”忽略无法阅读的必要操作。

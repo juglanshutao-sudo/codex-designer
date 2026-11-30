@@ -1,6 +1,6 @@
 # Gold Template 03 — High-Key Alabaster HUD
 
-Inspired by visually verified benchmark `173-synth-mode`. Ideal for futuristic fashion, AI creative instruments, robotics, and precision software explicitly rejecting dark cyberpunk tropes.
+A visual starting point for creative instruments, robotics, and precision software when a bright geometric interface fits the task.
 
 ## Palette & Tokens
 

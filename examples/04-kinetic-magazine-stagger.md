@@ -1,6 +1,6 @@
 # Gold Template 04 — Kinetic Magazine Stagger
 
-Inspired by visually verified benchmark `015-securify-hero`. Ideal for cybersecurity, fintech, developer infrastructure, and SaaS products breaking away from padlocks, shields, and 3D globes.
+A visual starting point for action, performance, and dynamic systems. Choose imagery that expresses the real mechanism instead of relying on category clichés.
 
 ## Palette & Tokens
 

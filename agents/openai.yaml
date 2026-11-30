@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Designer · 自主创作"
+  short_description: "自主选题与设计，完成真实交互、截图审查和可核验的项目交付"
+  default_prompt: "使用 $codex-designer 自主选择并完成一个有意思的项目，按实际功能、截图和已授权的仓库保存结果验收。"

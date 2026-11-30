@@ -3,7 +3,5 @@ __pycache__/
 *.pyo
 .pytest_cache/
 .codex-designer/
-.codex-tasks/
-.grok-designer/
 .DS_Store
 Thumbs.db

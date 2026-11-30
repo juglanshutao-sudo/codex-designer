@@ -1,6 +1,6 @@
 # Gold Template 05 — Tactile Paper Directory & Metric Cards
 
-Distilled from visually verified benchmarks `121-macos-widget`, `114-intelligent-performance`, and `104-growth-decisions`. Ideal for desktop utilities, AI performance platforms, and B2B SaaS showcases needing clean structured scannability without generic SaaS bloat.
+A visual starting point for desktop utilities, directories, and dense creative tools that need clear, structured scanning with a restrained tactile surface.
 
 ## Palette & Tokens
 

@@ -1,6 +1,6 @@
 # Gold Template 01 — Obsidian Architectural Grid
 
-Inspired by visually verified benchmark `061-atelier-unit`. Ideal for creative studios, hardware flagships, AI engineering labs, and high-authority portfolios.
+A visual starting point for creative studios, hardware tools, engineering labs, and structural interfaces. Adapt it to the project's actual interaction.
 
 ## Palette & Tokens
 
@@ -21,7 +21,7 @@ Inspired by visually verified benchmark `061-atelier-unit`. Ideal for creative s
 
 - Closed stack: `z-0` backlit visual/media -> `relative z-10` hairline grid + 3-tier layout (micro header, horizontal datum row, monumental bottom-anchored display) -> `z-50` drawer.
 - `:focus-visible`: `1px solid #ffffff; outline-offset: 3px;`.
-- Motion: GPU-only `cubic-bezier(0.22, 1, 0.36, 1)` reveal; keep hero quiet once settled.
+- Motion: restrained `transform`/`opacity` reveal with `cubic-bezier(0.22, 1, 0.36, 1)`; keep the main view quiet once settled and support reduced motion.
 
 ## Explicit Prohibitions
 

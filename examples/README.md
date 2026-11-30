@@ -1,6 +1,8 @@
 # Golden Spec Prompt Templates (`examples/`)
 
-Use these **de-branded, zero-external-hotlink** specification skeletons as references when drafting `direction` -> `html` or `dispatch implement` specs. Pick **only the single template** matching your product's target archetype and read it on demand—never blend multiple templates together.
+Use these specification skeletons as references when choosing a direction in the current Codex session or with `prepare design`. Read only a relevant example; adapt its visual organization to the core interaction instead of reproducing a generic hero page. The examples are design suggestions, not measured quality benchmarks.
+
+Template-specific prohibitions apply only when you deliberately select that style. Colors, cards, and motion are not globally forbidden. Use real content, fonts that support the project's language, responsive layouts, accessible controls, and runtime checks. Fixed dimensions, z-index values, and illustrative metrics are starting points to validate, not universal rules or real product claims.
 
 | Template | Best Fit For | Core Visual Signature |
 | :--- | :--- | :--- |

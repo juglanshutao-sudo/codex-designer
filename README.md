@@ -1,90 +1,120 @@
-# Codex Designer — Antigravity 指挥 Codex Desktop 的零 API 设计协作工作流
+# Codex Designer · 许愿创作原生版
 
-> 改编自 [`oil-oil/grok-designer`](https://github.com/oil-oil/grok-designer)（前身为 Gemini Designer），并完整融入其配套的双钻石（Double Diamond）发散流程、空上下文 10 分制盲审与减法收尾方法论：**彻底移除 ZenMux / Grok API、API Key 与 `credential-ui`**，改为 **Antigravity（设计总监 & 空上下文盲审验收） + 本地 Codex Desktop（代码落地 & 备选方案执行）** 的零额外费用跨模型闭环。
+让 Codex 自己找题目、选设计、完成真实功能，并用运行证据交付。适合“给我做点有意思的东西”，也支持明确目标的 UI/UX 设计和截图评审。
 
-## 为什么这样改？
+本版直接在当前 Codex 环境工作，已移除 Antigravity 协作、Codex Desktop 队列、线程数据库和旧安装器。保留设计发散、视觉纪律、截图盲审、HTML/SVG 检查；新增自主选题、可选工具路由、实际验收和按授权保存仓库的流程。
 
-大模型默认输出“蓝紫渐变 + 圆角卡片 + 左文右图 + emoji + 到处写说明文字”的根源不是模型太弱，而是工作流把模型留在了“可预测平均值区间”。真正提升 UI/UX 品质靠的是流程改造：
+当前原生版位于 [`feat/codex-wish-native`](https://github.com/juglanshutao-sudo/codex-designer/tree/feat/codex-wish-native) 分支。下方克隆命令会明确取得这个版本。
 
-1. **双钻石 4 阶段（发散 → 聚焦 → 打磨 → 收敛）**：用 `diverge` 强制拉出 4 个字体/配色/布局/负空间完全不同的方案；挑中张力方向后聚焦细化，并主动用 `image-generator` 生图/透明素材或轻量化着色器抬升“代码感”；最后做减法并把核心文案交还给人定稿。
-2. **空上下文 10 分制盲审（`critique`）**：主对话带着历史代码包袱容易“在旧方案上雕花”。验收时先由 Antigravity 内置 `browser` 子代理打开真实页面交互并截图，再新开一个**只看截图、不看代码**的空上下文子代理按顶级设计工作室标准打分（满分 10 分，**≥ 9 分才过关**），抓出 AI 味并给出敢破敢立的可执行改法，派回 Codex Desktop 迭代。
-3. **196 站实战提炼的工程与视觉防坑库（`craft-patterns.md` + 派单硬约束）**：吸纳 `motionsites-196-complete` 196 个真实前端构建与 17 道 QA 闸门复盘——内置 6 套工作室级字体/动效原型（如 `Instrument Serif` + `Barlow`、`cubic-bezier(0.22, 1, 0.36, 1)` 缓动、鼠标/滚动逐帧驱动、克制液态玻璃），并在每份 Codex 任务单自动注入防坑硬约束（Tailwind v4 `@layer base` 防间距归零、`z-0 / relative z-10` 防视频盖死前景、禁止未授权环境辉光、对比度与 `onError` 兜底），同时在浏览器验收时落实「先截图 → 再查设计单 → 再核源码」三步互证以消除 49% 误报。
-4. **零外部 API 费用**：Antigravity 当前模型与本地 Codex Desktop 天然构成跨模型互补，全流程走你本机登录态，不读也不存任何外部 API Key。
-5. **无缝兼容 `codex-orchestrator`**：继续沿用 `.codex-tasks/` 任务单、未提交基线保护、严格文件白名单、禁止 `git commit` 与最多 2 轮自动返工闭环，并动态定位最新 `OpenAI.Codex` Appx 路径下的 `codex.exe`。
+## 直接使用
 
-## 核心模式一览（8 种设计模式 + `implement` 派单）
+**完整自由创作提示词：** [prompts/wish-mode-full.zh-CN.md](prompts/wish-mode-full.zh-CN.md)。可全文复制，它包含选题、工具、设计、实现、测试及保存到 `juglanshutao-sudo/codex-random/<slug>/` 的约定，不依赖此前聊天。
 
-| 命令 | 用途 | 适用阶段 |
-| :--- | :--- | :--- |
-| `diverge` | 一次发散 4 个在字体、配色、布局、负空间上完全不同的方向（支持 `--seed auto` 隐藏灵感种子） | 双钻石·发散 |
-| `direction` | 提炼设计意象 Markdown、反 AI 模板规避清单与材质/动效节奏 | 双钻石·聚焦 |
-| `html` | 生成完整自包含 HTML 概念稿或多方案对比页（带完整性校验） | 概念验证 / AB 对比 |
-| `svg` | 生成 XML 合法的 SVG 图标、插画或纸墨手写字标（带 `--fix-amp` 校验） | 品牌 / 资产 |
-| `ui` | 视觉层次、排版、色彩、留白、质感评审（含既有组件复用提醒与 `Do not change` 清单） | 视觉精细评审 |
-| `ux` | 任务模型、控件选型、认知负荷、全状态反馈（loading/error/empty/success 等）评审 | 交互结构评审 |
-| `ui,ux` | 并行独立输出 UI 与 UX 两份评审，汇总时 UX 结构决策优先 | 综合评审 |
-| `critique` | 空上下文 10 分制工作室盲审（只看截图，罚扣 AI 味，≥ 9 分通过，输出减法与破局改法） | 双钻石·收敛验收 |
-
-## 目录结构
+**技能入口：** [SKILL.md](SKILL.md)。已经安装此技能时，可以这样给 Codex 下任务：
 
 ```text
-codex-designer/
-├── SKILL.md                         # Antigravity Skill 入口指令
-├── README.md                        # 本说明文档
-├── references/
-│   ├── craft-patterns.md            # 8 大实测流派原型、7 大真实 CSS/图层防坑与三步审计法
-│   ├── design-methodology.md        # 双钻石流程、8 组实战提示词、生图/着色器与减法收尾指南
-│   ├── prompts.md                   # 8 种设计模式与反 AI 模板准则速查
-│   └── codex-handoff.md             # Codex Desktop 派单、空上下文盲审闭环与浏览器验收协议
-├── examples/
-│   ├── README.md                    # 5 套脱敏黄金规格提示词范本索引（按需读取）
-│   ├── 01-obsidian-architectural-grid.md
-│   ├── 02-daylight-editorial-serif.md
-│   ├── 03-highkey-alabaster-hud.md
-│   ├── 04-kinetic-magazine-stagger.md
-│   └── 05-tactile-paper-directory-and-cards.md
-├── scripts/
-│   ├── codex_designer.py            # 核心 CLI（自检、线程查找、上下文打包、HTML/SVG 校验、Codex 派单）
-│   ├── design_prompts.py            # 8 大设计模式系统提示词模板库
-│   ├── codex-designer               # Bash 启动脚本
-│   ├── codex-designer.cmd           # Windows CMD 启动脚本
-│   ├── install_skill.ps1            # 一键安装为 Antigravity 全局 Skill
-│   └── install_skill.sh             # POSIX 安装脚本
-└── tests/
-    └── test_codex_designer.py       # 离线全量单元测试（不依赖任何外部 API）
+使用 $codex-designer。你自己选择一个有意思的项目，先检查 codex-random
+已有内容避免重复，再选题、设计、实现、验证。普通设计和技术决策由你做。
+完成后按我已授权的范围，保存到 juglanshutao-sudo/codex-random 的独立目录。
+详细要求按 prompts/wish-mode-full.zh-CN.md 执行。
 ```
 
-## 安装与自检
+完整提示词优先于这个简写示例；如果当前环境无法读取提示词文件，请直接粘贴全文。使用别的保存目标时，先修改完整提示词中的仓库与路径。
 
-```powershell
-git clone https://github.com/juglanshutao-sudo/codex-designer.git
-Set-Location .\codex-designer
-powershell -ExecutionPolicy Bypass -File .\scripts\install_skill.ps1
+## 安装
+
+从仓库根目录执行，使用 Python 3.10+；macOS/Linux 如果只有 `python3`，将下方 `python` 替换为 `python3`。辅助工具没有第三方 Python 依赖。
+
+```bash
+git clone --branch feat/codex-wish-native --single-branch https://github.com/juglanshutao-sudo/codex-designer.git
+cd codex-designer
+python scripts/install_codex_skill.py --project /path/to/your/existing-project
 ```
 
-## 常用 CLI 示例
+`--project` 安装到目标项目的 `.agents/skills/codex-designer/`。如果希望多个项目共用，改用：
 
-在目标项目根目录打开 PowerShell，设置已安装的脚本路径并运行自检。
-
-```powershell
-$designer = Join-Path $env:USERPROFILE '.gemini\config\skills\codex-designer\scripts\codex_designer.py'
-python $designer doctor
-
-# 1. 双钻石发散：生成 4 个完全不同风格的方案包（附带自动随机隐藏种子）
-python $designer prepare diverge "为我的效率工具设计首页" --seed auto -o hero-diverge.md
-
-# 2. 空上下文 10 分制盲审：仅传实时截图给干净评审子代理
-python $designer prepare critique "按顶级工作室标准盲审首页，目标 >= 9 分" -i .\shot.png -o hero-critique.md
-
-# 3. 打包完整 ui,ux 评审上下文
-python $designer prepare ui,ux "评审标签编辑器交互与视觉层次" `
-  -f .\src\TagEditor.tsx -f .\src\tokens.css -i .\shot.png -o tag-editor-review.md
-
-# 4. 校验生成的 HTML 或 SVG 完整性
-python $designer validate html .\designs\landing.html
-python $designer validate svg .\icons\wordmark.svg --fix-amp
-
-# 5. 生成 .codex-tasks 任务单并派发到本地 Codex Desktop 线程
-python $designer dispatch implement "按评审意见做减法并落实 9 分改版" `
-  --project . --allow "src/components/Hero.tsx" --verify "npm run build"
+```bash
+python scripts/install_codex_skill.py --user
 ```
+
+用户级位置为 `~/.agents/skills/codex-designer/`。这是 Codex 支持的技能发现路径，见 [官方 Skills 文档](https://developers.openai.com/codex/skills/)。`--project` 与 `--user` 二选一；选择安装范围不会自动授予项目开发、账户操作或仓库推送权限。
+
+更新已有安装时，在已经更新的本仓库副本中显式加 `--update`：
+
+```bash
+python scripts/install_codex_skill.py --project /path/to/your/existing-project --update
+```
+
+默认拒绝覆盖已有目录，拒绝替换符号链接。更新先复制新内容，再把原安装备份到 `.agents/skill-backups/`，随后启用新目录；启用失败会尝试恢复旧目录。备份在 skills 扫描目录之外，避免重复发现旧版本。跨平台更新使用两次目录重命名，有短暂切换窗口，不保证进程并发更新安全。
+
+安装后让目标 Codex 会话重新发现技能；若尚未显示，重新打开会话。此仓库的安装器只复制本技能，不批量安装推荐库。
+
+## 创作如何推进
+
+| 阶段 | 自主执行的事 | 完成依据 |
+|---|---|---|
+| 选题 | 查已有项目，至少 6 候选 / 3 类，自选一个 | 核心机制、新意、范围和最大假设清楚 |
+| 试验 | 对最大风险做有边界的最小验证 | 实际结果能支撑继续，或及时缩小/换题 |
+| 设计 | 新界面比较 4 个方向，自选一项 | 视觉表达机制，风格统一且可读可操作 |
+| 实现 | 在当前环境完成连贯主流程 | 计算、状态和输入反馈真实可用 |
+| 验收 | 功能操作 + 实际截图 + 可用时独立盲审 | 有观察证据、修复和复验，不用分数通关 |
+| 保存 | 按用户已有授权提交和推送 | 远端提交和关键文件被实际核验 |
+
+明确题目的改动直接从相关阶段开始。四方向不等于制作四个完整产品，六候选也不需要生成六份长报告。最多两轮有目的的视觉优化；关键功能错误仍需修复或标明未完成。
+
+## 可选工具库
+
+完整用途、精确来源、兼容限制和回退见 [wish-toolkit.md](references/wish-toolkit.md)。
+
+| 需要 | 可选来源 |
+|---|---|
+| 找题目、识别假设 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) |
+| 可复现生成艺术 | [algorithmic-art](https://github.com/anthropics/skills/tree/main/skills/algorithmic-art) |
+| 程序化视频 | [Remotion Skills](https://github.com/remotion-dev/skills) |
+| 工程主流程 | [Superpowers](https://github.com/obra/superpowers) 或 [GSD Core](https://github.com/open-gsd/gsd-core)，最多一套 |
+| 机器人/研究问题 | [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) 的相关方法及 Codex 适配 |
+| 运动、自然系统与原理实现 | [The Nature of Code](https://natureofcode.com/) 与 [Build Your Own X](https://github.com/codecrafters-io/build-your-own-x)，两者是参考资料 |
+| Web 真实操作与截图 | [OpenAI Skills](https://github.com/openai/skills) 中当前可用的 Playwright 能力，或环境已有浏览器工具 |
+
+推荐不表示已经安装。先判断任务需要，再读取当前版本、检查依赖并使用；缺失时采用能执行的替代，诚实记录限制。没有浏览器或真实截图时，视觉验收保持未完成。
+
+## 辅助 CLI
+
+```bash
+python scripts/codex_designer.py doctor
+python scripts/codex_designer.py prepare discover "自主选一个有趣的项目" --project /path/to/project -o notes/discovery.md
+python scripts/codex_designer.py prepare design "为核心交互选择设计" --project /path/to/project -o notes/design.md -f brief.md
+python scripts/codex_designer.py prepare critique "主流程可读可操作" --project /path/to/project -o notes/critique.md -i screenshots/desktop.png
+python scripts/codex_designer.py prepare delivery "核实实际完成与保存" --project /path/to/project -o notes/delivery.md
+python scripts/codex_designer.py validate html index.html
+python scripts/codex_designer.py validate svg icon.svg --fix-amp
+```
+
+`doctor` 只报告工具是否可发现，不验证登录状态或项目依赖。`prepare` 仅写一份**待执行的指令材料**，不调用模型、操作浏览器、运行测试或推送。相对 `-f/-i/-o` 路径以 `--project` 为基准；输出必须是项目内的新 `.md`，拒绝覆盖和路径逃逸。`critique` 无图时明确记录缺少证据，不生成评价通过结论。有图仍需评审者实际打开图片。
+
+`validate` 是有限的文件结构检查，不能代替运行验证；只有显式 `svg --fix-amp` 才修改指定 SVG。更多规则见 [CLI 说明](references/prompts.md)。
+
+## 文件导航
+
+- [SKILL.md](SKILL.md)：当前 Codex 读取的核心流程。
+- [完整中文提示词](prompts/wish-mode-full.zh-CN.md)：一次自主创作的可复制任务书。
+- [可选工具库](references/wish-toolkit.md)：项目/Skill 的用途、边界和回退。
+- [设计方法](references/design-methodology.md) 与 [视觉语言](references/craft-patterns.md)：如何选择和检查。
+- [视觉范例](examples/README.md)：按需读取单个表达方向。
+- [验收与保存格式](references/delivery.md)：如实记录实际结果。
+- [codex-random 的 AGENTS 模板](templates/codex-random-AGENTS.md)：按需合并，避免覆盖既有约定。
+
+## 验证与迁移
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/codex_designer.py doctor
+```
+
+测试覆盖原生任务材料、缺失证据、输入/路径边界、HTML/SVG 结构、安装备份和失败恢复。它们验证工具行为，不证明未来生成作品一定有趣或视觉优良。实际核验记录见 [verification.md](docs/verification.md)。
+
+本次是原生工作流改版，旧 `threads`、`baseline`、`dispatch`、`prepare diverge/ui/ux/html/svg` 命令不再提供。使用 `prepare discover/design/critique/delivery`；普通 UI/UX 或 HTML/SVG 创作可以直接对当前 Codex 发出自然语言任务。旧实现可从 Git 历史查看，不作为本版运行路径。
+
+## 来源与许可
+
+本仓库早期设计方法改编自 [oil-oil/grok-designer](https://github.com/oil-oil/grok-designer)。本版保留发散、独立视觉观察和减法收尾思路，重新实现为 Codex 原生工作流，去掉无配套证据的成功率、审计数量和主观分数保证。采用 [MIT License](LICENSE)；外部参考与素材遵守各自许可。
